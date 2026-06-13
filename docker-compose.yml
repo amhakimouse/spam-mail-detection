@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./backend
+    container_name: spam-detection-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/models:/app/models
+      - ./data:/app/data
+    environment:
+      - PROJECT_NAME=Spam Mail Detection
+    restart: always
+
+  frontend:
+    build: ./frontend
+    container_name: spam-detection-frontend
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_API_URL=http://localhost:8000/api/v1
+    depends_on:
+      - backend
+    restart: always
